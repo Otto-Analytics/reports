@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otto Analytics — Research</title>
+<meta name="description" content="Frontier-growth investment research from Otto Analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0f3d2e; --green2:#1a5240; --gold:#c5a572; --gold-dark:#a8895a;
+    --cream:#faf8f3; --ink:#14110c; --muted:#7a7468; --line:#e6e0d4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:'Cormorant Garamond',Georgia,serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* ── Masthead ── */
+  .masthead{
+    background:var(--green); color:var(--cream);
+    padding:34px 24px 30px; text-align:center;
+    border-bottom:3px solid var(--gold);
+  }
+  .crest{
+    display:block; margin:0 auto 14px; width:76px; height:76px;
+  }
+  .brand{
+    font-family:'Playfair Display',serif; font-style:italic; font-weight:600;
+    font-size:clamp(34px,7vw,52px); letter-spacing:.5px; line-height:1;
+  }
+  .tagline{
+    font-family:'Source Sans 3',sans-serif; font-weight:600;
+    font-size:clamp(9px,2vw,11px); letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold); margin-top:12px;
+  }
+
+  /* ── Intro ── */
+  .intro{
+    max-width:680px; margin:0 auto; padding:46px 24px 10px; text-align:center;
+  }
+  .intro .eyebrow{
+    font-family:'Source Sans 3',sans-serif; font-weight:600;
+    font-size:11px; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--gold-dark); margin-bottom:14px;
+  }
+  .intro h1{
+    font-family:'Playfair Display',serif; font-weight:500;
+    font-size:clamp(26px,5vw,38px); line-height:1.2; color:var(--green);
+    margin-bottom:18px;
+  }
+  .intro p{
+    font-size:clamp(17px,2.4vw,20px); color:#4a443a; max-width:580px;
+    margin:0 auto;
+  }
+
+  /* ── Report list ── */
+  .reports{
+    max-width:760px; margin:0 auto; padding:36px 24px 60px;
+  }
+  .reports-label{
+    font-family:'Source Sans 3',sans-serif; font-weight:600;
+    font-size:11px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--muted); padding-bottom:14px; margin-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+  .card{
+    display:block; padding:26px 4px; border-bottom:1px solid var(--line);
+    transition:background .18s ease, padding-left .18s ease;
+  }
+  .card:hover{ background:rgba(197,165,114,.07); padding-left:14px; }
+  .card-top{
+    display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+  }
+  .card .ticker{
+    font-family:'Playfair Display',serif; font-weight:600;
+    font-size:30px; color:var(--green); line-height:1;
+  }
+  .card .company{
+    font-style:italic; font-size:20px; color:var(--muted);
+  }
+  .card .rec{
+    margin-left:auto; font-family:'Source Sans 3',sans-serif; font-weight:600;
+    font-size:10px; letter-spacing:1.2px; text-transform:uppercase;
+    color:var(--green2); background:rgba(197,165,114,.16);
+    border:1px solid var(--gold); border-radius:3px; padding:5px 10px;
+    white-space:nowrap;
+  }
+  .card .meta{
+    font-family:'Source Sans 3',sans-serif; font-size:12px; letter-spacing:.4px;
+    color:var(--muted); margin-top:10px;
+  }
+  .card .arrow{
+    font-family:'Source Sans 3',sans-serif; color:var(--gold-dark);
+    font-weight:600;
+  }
+
+  /* ── Footer ── */
+  .foot{
+    background:var(--green); color:rgba(250,248,243,.7);
+    font-family:'Source Sans 3',sans-serif; font-size:11px; line-height:1.7;
+    text-align:center; padding:30px 24px;
+  }
+  .foot .disc{ max-width:680px; margin:0 auto 12px; }
+  .foot .cop{
+    color:var(--gold); letter-spacing:.5px; padding-top:12px;
+    border-top:1px solid rgba(197,165,114,.25); max-width:380px; margin:0 auto;
+  }
+
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <img class="crest" src="crest.png" alt="Otto Analytics crest" width="76" height="76">
+    <div class="brand">Otto Analytics</div>
+    <div class="tagline">Frontier Growth · Conviction Research</div>
+  </header>
+
+  <section class="intro">
+    <div class="eyebrow">Investment Research</div>
+    <h1>Concentrated research on the businesses building the frontier.</h1>
+    <p>Long-duration analysis across physical AI infrastructure, connectivity, and the contrarian edges of the market — one conviction-weighted thesis at a time.</p>
+  </section>
+
+  <main class="reports">
+    <div class="reports-label">Published Notes</div>
+
+    <a class="card" href="viewer.html?r=mrcy">
+      <div class="card-top">
+        <span class="ticker">MRCY</span>
+        <span class="company">Mercury Systems, Inc.</span>
+      </div>
+      <div class="meta">Investment Memorandum · June 20, 2026 &nbsp;·&nbsp; <span class="arrow">Read note →</span></div>
+    </a>
+
+    <a class="card" href="viewer.html?r=bzai">
+      <div class="card-top">
+        <span class="ticker">BZAI</span>
+        <span class="company">Blaize Holdings, Inc.</span>
+      </div>
+      <div class="meta">Investment Memorandum · June 20, 2026 &nbsp;·&nbsp; <span class="arrow">Read note →</span></div>
+    </a>
+
+    <!-- To add a report: drop reports/<slug>.pdf into the repo, register the slug
+         in viewer.html's REPORTS map, then copy a card block above and update the
+         href (viewer.html?r=<slug>), ticker, company, and date. -->
+
+
+  </main>
+
+  <footer class="foot">
+    <div class="disc">Otto Analytics, LLC publishes this research for informational and educational purposes only. It is not investment advice, not an offer or solicitation, and does not account for your individual circumstances. Analysis is generated in part by an automated AI system and may contain errors. All investing involves risk, including loss of principal. Each note contains a full disclaimer.</div>
+    <div class="cop">© 2026 Otto Analytics, LLC. All rights reserved.</div>
+  </footer>
+</body>
+</html>

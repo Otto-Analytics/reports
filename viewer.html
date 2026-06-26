@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otto Analytics — Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0f3d2e; --gold:#c5a572; --gold-dark:#a8895a; --cream:#faf8f3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    display:flex; flex-direction:column; background:#3a3a38;
+    font-family:'Source Sans 3',sans-serif;
+  }
+
+  /* ── Top bar ── */
+  .bar{
+    flex:0 0 auto; background:var(--green); color:var(--cream);
+    border-bottom:2px solid var(--gold);
+    display:flex; align-items:center; gap:16px;
+    padding:12px 20px; min-height:56px;
+  }
+  .bar .back{
+    font-size:13px; font-weight:600; letter-spacing:.4px; color:var(--cream);
+    text-decoration:none; padding:6px 12px; border:1px solid rgba(197,165,114,.5);
+    border-radius:4px; transition:background .15s ease; white-space:nowrap;
+  }
+  .bar .back:hover{ background:rgba(197,165,114,.18); }
+  .bar .brand{
+    font-family:'Playfair Display',serif; font-style:italic; font-weight:600;
+    font-size:20px; color:var(--cream); line-height:1;
+  }
+  .bar .dl{
+    margin-left:auto; font-size:12px; font-weight:600; letter-spacing:.5px;
+    text-transform:uppercase; color:var(--green); background:var(--gold);
+    text-decoration:none; padding:8px 16px; border-radius:4px;
+    transition:background .15s ease; white-space:nowrap;
+  }
+  .bar .dl:hover{ background:#d4b988; }
+
+  /* ── PDF frame ── */
+  .frame{ flex:1 1 auto; width:100%; border:0; background:#525250; }
+
+  /* ── Mobile fallback notice (shown only if embed fails to render) ── */
+  .mobile-note{
+    display:none; padding:40px 24px; text-align:center; color:var(--cream);
+    background:#3a3a38; font-size:16px; line-height:1.6;
+  }
+  .mobile-note a{
+    display:inline-block; margin-top:18px; color:var(--green);
+    background:var(--gold); padding:12px 22px; border-radius:5px;
+    font-weight:600; text-decoration:none; letter-spacing:.5px;
+  }
+  @media (max-width:640px){
+    .bar .brand{ display:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <a class="back" href="index.html">← All notes</a>
+    <img src="crest.png" alt="" width="30" height="30" style="border-radius:50%">
+    <span class="brand">Otto Analytics</span>
+    <a class="dl" id="dl" href="#" download>Download PDF</a>
+  </div>
+
+  <iframe class="frame" id="pdf" title="Research report"></iframe>
+
+  <div class="mobile-note" id="mnote">
+    <p>This report is a PDF. Tap below to open it full-screen.</p>
+    <a id="mlink" href="#">Open report PDF</a>
+  </div>
+
+<script>
+  // Map of report slugs → PDF paths. Add new reports here.
+  var REPORTS = {
+    bzai: 'reports/bzai.pdf',
+    mrcy: 'reports/mrcy.pdf'
+  };
+  var params = new URLSearchParams(location.search);
+  var slug = (params.get('r') || 'bzai').toLowerCase();
+  var path = REPORTS[slug] || REPORTS.bzai;
+
+  // Wire up the iframe, download button, and mobile fallback link.
+  document.getElementById('pdf').src = path + '#view=FitH';
+  document.getElementById('dl').href = path;
+  document.getElementById('mlink').href = path;
+
+  // On small touch screens where inline PDF often fails, show the tap-to-open note.
+  var isSmallTouch = window.matchMedia('(max-width:640px)').matches
+    && ('ontouchstart' in window);
+  if (isSmallTouch) {
+    document.getElementById('pdf').style.display = 'none';
+    document.getElementById('mnote').style.display = 'block';
+  }
+</script>
+</body>
+</html>
