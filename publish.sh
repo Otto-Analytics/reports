@@ -13,6 +13,9 @@
 # viewer.html, adds a card to index.html (newest first), commits, and pushes.
 # Run it from inside the reports repo directory.
 #
+# A deterministic QA gate (publish-qa.js) runs first and blocks publishing of a
+# memo that would render broken. Override with SKIP_QA=1 for genuine edge cases.
+#
 set -e
 
 # ── Args ──
@@ -31,6 +34,25 @@ fi
 if [ ! -f "index.html" ] || [ ! -f "viewer.html" ]; then
   echo "ERROR: run this from inside the reports repo (where index.html and viewer.html live)."
   exit 1
+fi
+
+# ── Pre-flight QA gate: refuse to publish a memo that would render broken ──
+# Runs the deterministic gate (publish-qa.js) against the filed run for this
+# ticker BEFORE any file is copied, registered, committed, or pushed. Mirrors
+# server.js parseMemo(), so a pass here means the live renderer will not choke.
+# Override for genuine edge cases with:  SKIP_QA=1 ./publish.sh ...
+QA_SCRIPT="$HOME/.openclaw/workspace/mission-control/publish-qa.js"
+if [ "${SKIP_QA:-0}" = "1" ]; then
+  echo "• SKIP_QA=1 set — bypassing QA gate (override)."
+elif [ -f "$QA_SCRIPT" ]; then
+  echo "── Running publish QA gate for $TICKER ──"
+  if ! node "$QA_SCRIPT" "$TICKER"; then
+    echo "ERROR: $TICKER failed the QA gate. Nothing published."
+    echo "Fix the memo and re-run, or override with SKIP_QA=1 if you are certain."
+    exit 1
+  fi
+else
+  echo "WARNING: QA script not found at $QA_SCRIPT — publishing without the gate."
 fi
 
 # ── Find the PDF if not given: newest in ~/Downloads matching the ticker ──
