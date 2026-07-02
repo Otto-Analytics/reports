@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Otto Analytics — PL Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0f3d2e;--green2:#1a4d2e;--gold:#c5a572;--gold-dark:#a8884f;--cream:#faf8f3;--ink:#23211c;--muted:#6b6655;--line:#e2dccd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#54534f;font-family:'Source Sans 3',sans-serif;color:var(--ink);padding:32px 16px;-webkit-font-smoothing:antialiased}
+.page{width:8.5in;max-width:100%;margin:0 auto;background:var(--cream);box-shadow:0 8px 40px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.cover-frame{position:relative;margin:14px 14px 0;border:2px solid var(--gold);padding:4px}
+.cover-frame::before{content:"";position:absolute;inset:4px;border:.5px solid var(--gold-dark);opacity:.55;pointer-events:none;z-index:1}
+.masthead{background:var(--green);color:#fff;padding:22px 44px;position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.masthead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark))}
+.brand{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:34px;letter-spacing:.5px;line-height:1}
+.tagline{font-weight:600;font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-top:7px;white-space:nowrap}
+.masthead-meta{text-align:right;font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.62);line-height:1.6}
+.titleblock{padding:24px 44px 18px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:'Source Sans 3';font-weight:600;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:12px}
+.ticker-line{display:flex;align-items:baseline;gap:14px}
+.ticker{font-family:'Playfair Display',serif;font-weight:700;font-size:34px;color:var(--green)}
+.company{font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:var(--muted)}
+.doc-meta{margin-top:12px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.ai-disclosure{margin:10px 44px 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;line-height:1.4;color:var(--muted)}
+.ai-disclosure .ai-mark{font-style:normal;font-weight:600;color:var(--gold-dark);margin-right:5px}
+.body{padding:26px 44px 8px}
+.section-head{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:18px;color:var(--green);padding-bottom:6px;margin-bottom:12px;border-bottom:2px solid var(--gold);display:inline-block}
+.thesis p{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.55;margin-bottom:10px}
+.thesis strong{color:var(--green);font-weight:600}
+.continues{position:relative;height:64px;margin-top:-4px;background:linear-gradient(180deg,rgba(250,248,243,0),var(--cream))}
+.gate{margin:0 44px 40px;padding:32px 34px;border:1px solid var(--gold);border-radius:8px;background:linear-gradient(180deg,rgba(197,165,114,.10),rgba(197,165,114,.03));text-align:center}
+.gate .lead{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--green);line-height:1.25;margin-bottom:12px}
+.gate .detail{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.5;color:var(--ink);max-width:440px;margin:0 auto 22px}
+.gate .detail b{color:var(--green);font-weight:600}
+.gate .cta{display:inline-block;font-family:'Source Sans 3';font-weight:700;font-size:14px;letter-spacing:.5px;padding:14px 32px;border-radius:5px;background:var(--gold);color:var(--green);text-decoration:none;border:1px solid var(--gold);transition:background .15s ease}
+.gate .cta:hover{background:#d4b988}
+.gate .signin{display:block;margin-top:16px;font-family:'Source Sans 3';font-size:13px;color:var(--gold-dark);text-decoration:none}
+.footer{background:var(--green);color:rgba(255,255,255,.85);padding:22px 44px;position:relative}
+.footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark))}
+.footer .fhead{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--gold);margin-bottom:5px}
+.footer p{font-size:9.5px;line-height:1.5;color:rgba(255,255,255,.78)}
+.footer .copyright{margin-top:10px;padding-top:8px;border-top:1px solid rgba(197,165,114,.25);font-size:8.5px;letter-spacing:.5px;color:rgba(197,165,114,.7)}
+@media(max-width:640px){.masthead,.titleblock,.body,.footer{padding-left:24px;padding-right:24px}.ai-disclosure,.gate{margin-left:24px;margin-right:24px}.brand{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+  <div class="page">
+    <div class="cover-frame"><div class="masthead">
+      <div class="masthead-left"><div class="brand">Otto Analytics</div><div class="tagline">Frontier Infrastructure · Conviction Research</div></div>
+      <div class="masthead-meta">Research Preview<br>July 1, 2026</div>
+    </div></div>
+    <div class="titleblock">
+      <div class="eyebrow">Investment Memorandum · Preview</div>
+      <div class="ticker-line"><span class="ticker">PL</span><span class="company">Planet Labs PBC</span></div>
+    </div>
+    <div class="ai-disclosure"><span class="ai-mark">✦</span>Generated in part by an automated AI system. See disclaimer on the full report.</div>
+    <div class="body"><div class="thesis"><div class="section-head">Thesis</div><p>Planet Labs owns the physical layer and the data layer of commercial Earth observation: the largest daily-imaging satellite fleet on orbit and a nine-year global imagery archive no competitor can recreate.</p></div></div>
+    <div class="continues"></div>
+    <div class="gate">
+      <div class="lead">The rest of the note answers that question.</div>
+      <div class="detail">The full report carries the <b>conviction call</b>, the <b>eight-analyst debate</b>, the <b>key metrics</b>, and the <b>position sizing</b> — the work behind where we came down and why. Available to members.</div>
+      <a class="cta" href="/membership.html">Read the full note</a>
+      <a class="signin" href="/login.html">Already a member? Sign in</a>
+    </div>
+    <div class="footer">
+      <div class="fhead">Otto Analytics</div>
+      <p>Independent research, published for readers who make their own decisions. Our reports are analysis, not personal advice.</p>
+      <div class="copyright">© 2026 Otto Analytics, LLC. All rights reserved.</div>
+    </div>
+  </div>
+</body></html>
